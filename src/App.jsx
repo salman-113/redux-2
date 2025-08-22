@@ -1,12 +1,16 @@
 import reactLogo from './assets/redux.svg'
 import './App.css'
 import { useDispatch, useSelector } from 'react-redux'
-import { decrement, increment } from './actions';
+import { decrement, increment, setName } from './actions';
+import { useState } from 'react';
 
 function App() {
 
-  const count = useSelector((state) => state.count);
+  const count = useSelector((state) => state.counter.count);
+  const name = useSelector((state) => state.user.name);
   const dispatch = useDispatch();
+
+  const [inputName, setInputName] = useState("");
 
   return (
     <>
@@ -23,6 +27,18 @@ function App() {
             <button onClick={() => dispatch(increment(1))}>Increment +</button>
             <button onClick={() => dispatch(decrement(1))}>Decrement -</button>
           </div>
+        </div>
+
+        <div className='counter-box' style={{ marginTop: "30px" }}>
+          <h1>User Panel</h1>
+          <h2>Current User :{name || "No user set"}</h2>
+          <input type="text"
+            placeholder='Enter name'
+            value={inputName}
+            onChange={(e) => setInputName(e.target.value)}
+          />
+          <button onClick={() => dispatch(setName(inputName))}> set Name</button>
+
         </div>
       </div>
     </>
